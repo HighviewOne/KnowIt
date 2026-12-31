@@ -97,9 +97,8 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             // Emoji strip with staggered animation
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)
             ) {
                 categories.forEachIndexed { index, category ->
                     val label = stringResource(category.labelRes)
@@ -155,7 +154,7 @@ fun HomeScreen(
                 onClick = onPlay,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(64.dp)
+                    .heightIn(min = 64.dp)
                     .semantics { contentDescription = playDescription },
                 shape = RoundedCornerShape(20.dp),
                 colors = ButtonDefaults.buttonColors(
@@ -208,7 +207,8 @@ private fun DailyCard(daily: DailyStatus, onPlayDaily: () -> Unit) {
                 text = stringResource(R.string.home_daily_title, daily.number),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.ExtraBold,
-                color = KnowItSecondary
+                color = KnowItSecondary,
+                textAlign = TextAlign.Center
             )
             Text(
                 text = when {
@@ -232,7 +232,7 @@ private fun DailyCard(daily: DailyStatus, onPlayDaily: () -> Unit) {
                 onClick = onPlayDaily,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
+                    .heightIn(min = 52.dp),
                 shape = RoundedCornerShape(16.dp),
                 border = androidx.compose.foundation.BorderStroke(2.dp, KnowItPrimary)
             ) {
@@ -246,7 +246,8 @@ private fun DailyCard(daily: DailyStatus, onPlayDaily: () -> Unit) {
                     ),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    color = Color.White,
+                    textAlign = TextAlign.Center
                 )
             }
         }

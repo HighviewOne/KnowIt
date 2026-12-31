@@ -198,12 +198,11 @@ class DailyChallengeViewModelTest {
     fun `a typo earns half points in the daily but not in a classic game`() {
         val vm = viewModel()
         vm.startDaily()
-        // Advance to the first type-in whose answer can be "close".
-        val longAnswer = Regex("""^[A-Za-z ]{6,}$""")
-        while (!(vm.current().type == QuestionType.TYPE_IN && vm.current().correctAnswer.matches(longAnswer))) {
+        // Advance to the first type-in where dropping the last letter is "close" (not another accepted answer).
+        while (!(vm.current().type == QuestionType.TYPE_IN && vm.current().isNearMiss(vm.current().correctAnswer.dropLast(1)))) {
             vm.answer(correct = true)
             vm.advanceToNextQuestion()
-            assertEquals("no long type-in answer on the test day", GamePhase.PLAYING, vm.state.value.phase)
+            assertEquals("no type-in with a near miss on the test day", GamePhase.PLAYING, vm.state.value.phase)
         }
         val answer = vm.current().correctAnswer
         assertTrue("streak should be running before the typo", vm.state.value.streak > 0)

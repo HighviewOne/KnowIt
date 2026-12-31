@@ -44,7 +44,8 @@ class AnswerMatchingTest {
     fun `fair variants found in review are accepted`() {
         mapOf(
             2 to "1945 AD", 8 to "River Nile", 14 to "6 strings", 16 to "300,000 km/s", 50 to "Cascading Style Sheet",
-            89 to "King Henry", 122 to "Gogh", 131 to "Graphics Processing Unit", 185 to "11 players", 203 to "IBM Deep Blue"
+            89 to "King Henry", 122 to "Gogh", 131 to "Graphics Processing Unit", 185 to "11 players", 203 to "IBM Deep Blue",
+            206 to "Kurosawa", 207 to "Wu", 208 to "the USA", 209 to "cameras", 210 to "Fujita", 213 to "Achebe"
         ).forEach { (id, typed) ->
             assertTrue("$id: $typed", questionBank.first { it.id == id }.accepts(typed))
         }

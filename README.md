@@ -26,7 +26,7 @@
 
 ## Features
 
-- **20 questions per game**, drawn from a bank of 203 across 5 categories, tagged easy, medium or hard: 🔬 Science · 📜 History · 🌍 Geography · 🎬 Pop Culture · 💻 Tech
+- **20 questions per game**, drawn from a bank of 213 across 5 categories, tagged easy, medium or hard: 🔬 Science · 📜 History · 🌍 Geography · 🎬 Pop Culture · 💻 Tech
 - Alternating **Multiple Choice** and **Type-In** question formats, freshly drawn and shuffled every game
 - **Streak scoring** — rack up bonuses for consecutive correct answers
 - **Daily Challenge** — the same 10 questions for everyone each day, easy to hard, one try a day, with a daily streak, a one-time 50/50, and a shareable result grid. Works offline: the questions are picked from the date, and a question rests for several days before it comes back.
@@ -125,7 +125,7 @@ app/src/main/
     │   ├── DailyChallenge.kt          # Picks the day's questions from the date
     │   └── Scoring.kt                 # Points, streak bonus, max score
     ├── data/
-    │   ├── QuestionBank.kt            # 203 trivia questions
+    │   ├── QuestionBank.kt            # 213 trivia questions
     │   ├── HighScoreRepository.kt     # DataStore read/write
     │   ├── DailyRepository.kt         # Daily progress and streak
     │   └── Prefs.kt                   # Shared DataStore
