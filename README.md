@@ -7,7 +7,7 @@
   [![Build APK](https://github.com/HighviewOne/KnowIt/actions/workflows/build.yml/badge.svg)](https://github.com/HighviewOne/KnowIt/actions/workflows/build.yml)
   [![Release](https://img.shields.io/github/v/release/HighviewOne/KnowIt?style=flat-square&color=7B2FBE&label=release)](https://github.com/HighviewOne/KnowIt/releases)
   [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/HighviewOne/KnowIt)
-  [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.20-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+  [![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
   [![Compose](https://img.shields.io/badge/Jetpack_Compose-2026.09-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
   [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -65,11 +65,11 @@ Scored the same way, plus:
 
 | | |
 |---|---|
-| Language | Kotlin 2.4.20 |
+| Language | Kotlin 2.5.0 |
 | UI | Jetpack Compose (BOM 2026.09.00) |
 | Architecture | MVVM · `StateFlow` · `ViewModel` |
 | Persistence | Jetpack DataStore Preferences |
-| Build | AGP 9.4.1 · Gradle 9.8.0 · JVM 17 |
+| Build | AGP 9.5.3 · Gradle 9.9.4 · JVM 17 |
 | Min SDK | 26 (Android 8.0) |
 | Compile SDK | 37 |
 | Target SDK | 35 (Android 15) |
@@ -82,7 +82,7 @@ Scored the same way, plus:
 git clone https://github.com/HighviewOne/KnowIt.git
 ```
 
-1. Open the project in a current **Android Studio** (one that supports AGP 9.4)
+1. Open the project in a current **Android Studio** (one that supports AGP 9.5)
 2. Click **Sync Now**
 3. Run on any API 26+ emulator or physical device
 
@@ -90,7 +90,7 @@ git clone https://github.com/HighviewOne/KnowIt.git
 
 ### Build from the terminal
 
-Requires JDK 17 and the Android SDK (`ANDROID_HOME` or `local.properties`). The Gradle wrapper downloads Gradle 9.8.0 on first run:
+Requires JDK 17 and the Android SDK (`ANDROID_HOME` or `local.properties`). The Gradle wrapper downloads Gradle 9.9.4 on first run:
 
 ```bash
 ./gradlew assembleDebug
