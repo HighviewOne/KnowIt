@@ -1788,5 +1788,93 @@ val questionBank: List<Question> = listOf(
         correctAnswer = "Deep Blue",
         acceptedAnswers = listOf("ibm deep blue"),
         difficulty = Difficulty.MEDIUM
+    ),
+    // ── Hard type-ins (ids 204-213) ──
+    Question(
+        id = 204,
+        type = QuestionType.TYPE_IN,
+        category = Category.HISTORY,
+        questionText = "What city was the capital of the Songhai Empire?",
+        correctAnswer = "Gao",
+        acceptedAnswers = listOf("gao mali"),
+        difficulty = Difficulty.HARD
+    ),
+    Question(
+        id = 205,
+        type = QuestionType.TYPE_IN,
+        category = Category.GEOGRAPHY,
+        questionText = "What is the capital of Fiji?",
+        correctAnswer = "Suva",
+        difficulty = Difficulty.HARD
+    ),
+    Question(
+        id = 206,
+        type = QuestionType.TYPE_IN,
+        category = Category.POP_CULTURE,
+        questionText = "Who directed the 1954 film 'Seven Samurai'?",
+        correctAnswer = "Akira Kurosawa",
+        acceptedAnswers = listOf("kurosawa"),
+        difficulty = Difficulty.HARD
+    ),
+    Question(
+        id = 207,
+        type = QuestionType.TYPE_IN,
+        category = Category.SCIENCE,
+        questionText = "Which physicist led the 1956 cobalt-60 experiment showing that the weak force breaks parity symmetry? (Surname is enough.)",
+        correctAnswer = "Chien-Shiung Wu",
+        acceptedAnswers = listOf("wu", "madame wu", "cs wu", "c s wu"),
+        difficulty = Difficulty.HARD
+    ),
+    Question(
+        id = 208,
+        type = QuestionType.TYPE_IN,
+        category = Category.POP_CULTURE,
+        questionText = "Which country won the first FIFA Women's World Cup, held in 1991?",
+        correctAnswer = "United States",
+        acceptedAnswers = listOf("usa", "us", "america", "united states of america"),
+        difficulty = Difficulty.HARD
+    ),
+    Question(
+        id = 209,
+        type = QuestionType.TYPE_IN,
+        category = Category.TECH,
+        questionText = "Before it moved to phones, Android was first planned as an operating system for which kind of device?",
+        correctAnswer = "Digital cameras",
+        acceptedAnswers = listOf("digital camera", "cameras", "camera"),
+        difficulty = Difficulty.HARD
+    ),
+    Question(
+        id = 210,
+        type = QuestionType.TYPE_IN,
+        category = Category.SCIENCE,
+        questionText = "The Enhanced scale used to rate tornadoes is named after which scientist?",
+        correctAnswer = "Ted Fujita",
+        acceptedAnswers = listOf("fujita", "tetsuya fujita", "enhanced fujita"),
+        difficulty = Difficulty.HARD
+    ),
+    Question(
+        id = 211,
+        type = QuestionType.TYPE_IN,
+        category = Category.HISTORY,
+        questionText = "In what year did Haiti declare independence from France?",
+        correctAnswer = "1804",
+        difficulty = Difficulty.HARD
+    ),
+    Question(
+        id = 212,
+        type = QuestionType.TYPE_IN,
+        category = Category.GEOGRAPHY,
+        questionText = "Which African country was formerly known as Abyssinia?",
+        correctAnswer = "Ethiopia",
+        difficulty = Difficulty.HARD
+    ),
+    Question(
+        id = 213,
+        type = QuestionType.TYPE_IN,
+        category = Category.POP_CULTURE,
+        questionText = "Who wrote the 1958 novel 'Things Fall Apart'?",
+        correctAnswer = "Chinua Achebe",
+        acceptedAnswers = listOf("achebe"),
+        difficulty = Difficulty.HARD
     )
 )

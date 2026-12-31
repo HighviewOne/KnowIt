@@ -83,6 +83,8 @@
     <string name="result_daily_next">New challenge at midnight</string>
     <string name="result_share">Share result</string>
     <string name="result_share_chooser">Share your result</string>
-    <string name="result_share_text">KnowIt Daily #%1$d · %2$d/%3$d pts\n%4$s\nhttps://highviewone.github.io/KnowIt/</string>
+    <string name="result_share_text">KnowIt Daily #%1$d · %2$d/%3$d%4$s\n%5$s\nhttps://highviewone.github.io/KnowIt/</string>
+    <!-- Added to the line above while a streak is running -->
+    <string name="result_share_streak">" · 🔥%1$d"</string>
     <string name="result_home">Back to home</string>
 </resources>

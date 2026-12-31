@@ -332,8 +332,9 @@ fun ResultScreen(
                 val shareText = stringResource(
                     R.string.result_share_text,
                     state.dailyNumber,
-                    state.score,
-                    Scoring.maxScore(state.questions.size),
+                    state.correctCount,
+                    state.questions.size,
+                    if (state.daily.streak > 0) stringResource(R.string.result_share_streak, state.daily.streak) else "",
                     DailyChallenge.grid(state.outcomes)
                 )
                 val chooserTitle = stringResource(R.string.result_share_chooser)
