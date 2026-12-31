@@ -91,6 +91,9 @@ fun GameScreen(
                 )
             }
             shakeAnim.animateTo(0f, animationSpec = tween(80))
+        } else {
+            // Tapping Next mid-shake cancels the animation above, so put the card back.
+            shakeAnim.snapTo(0f)
         }
     }
 
@@ -429,7 +432,8 @@ private fun MultipleChoiceSection(
         chunked.forEach { rowOptions ->
             Row(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.fillMaxWidth()
+                // Buttons grow with long text at large font sizes; a row's buttons stay the same height.
+                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)
             ) {
                 rowOptions.forEach { option ->
                     val isCorrect = option == correctAnswer
@@ -474,7 +478,8 @@ private fun MultipleChoiceSection(
                         onClick = { if (!revealed && !isHidden) onOptionSelected(option) },
                         modifier = Modifier
                             .weight(1f)
-                            .height(72.dp)
+                            .fillMaxHeight()
+                            .heightIn(min = 72.dp)
                             .semantics {
                                 if (revealed && isCorrect) stateDescription = correctDescription
                                 else if (revealed && isSelected) stateDescription = wrongDescription

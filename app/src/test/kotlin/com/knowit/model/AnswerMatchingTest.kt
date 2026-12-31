@@ -61,6 +61,15 @@ class AnswerMatchingTest {
     }
 
     @Test
+    fun `the Alexandria wonder accepts its common names`() {
+        val q = questionBank.first { it.id == 12 }
+        listOf("The Great Lighthouse", "Lighthouse of Alexandria", "Pharos of Alexandria", "lighthouse").forEach {
+            assertTrue(it, q.accepts(it))
+        }
+        assertFalse(q.accepts("Library of Alexandria"))
+    }
+
+    @Test
     fun `one typo in a long answer is a near miss`() {
         val q = typeIn("Shakespeare", "william shakespeare")
         assertTrue(q.isNearMiss("Shakespere"))       // dropped letter

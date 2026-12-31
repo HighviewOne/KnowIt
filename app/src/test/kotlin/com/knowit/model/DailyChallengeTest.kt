@@ -42,6 +42,36 @@ class DailyChallengeTest {
     }
 
     @Test
+    fun `a question rests at least four days before it comes back`() {
+        val lastSeen = mutableMapOf<Int, Int>()
+        repeat(730) { offset ->
+            DailyChallenge.questionsFor(DailyChallenge.FIRST_DAY.plusDays(offset.toLong()), questionBank).forEach { q ->
+                lastSeen.put(q.id, offset)?.let { previous ->
+                    assertTrue("question ${q.id} on days $previous and $offset", offset - previous > 4)
+                }
+            }
+        }
+        // Resting questions must not leave part of the bank unused.
+        assertEquals(questionBank.size, lastSeen.size)
+    }
+
+    @Test
+    fun `a day's questions don't depend on which days were asked for before`() {
+        val later = DailyChallenge.questionsFor(day.plusDays(40), questionBank)
+        val first = DailyChallenge.questionsFor(day, questionBank)
+        // Another bank drops the cached history, so this replays from day 1.
+        DailyChallenge.questionsFor(day, questionBank.take(50))
+        assertEquals(first, DailyChallenge.questionsFor(day, questionBank))
+        assertEquals(later, DailyChallenge.questionsFor(day.plusDays(40), questionBank))
+    }
+
+    @Test
+    fun `a clock set before the first day still gets a full challenge`() {
+        val questions = DailyChallenge.questionsFor(DailyChallenge.FIRST_DAY.minusDays(30), questionBank)
+        assertEquals(DailyChallenge.QUESTION_COUNT, questions.toSet().size)
+    }
+
+    @Test
     fun `a small bank still fills what it can without repeats`() {
         val small = questionBank.filter { it.difficulty == Difficulty.EASY }.take(6)
         val questions = DailyChallenge.questionsFor(day, small)

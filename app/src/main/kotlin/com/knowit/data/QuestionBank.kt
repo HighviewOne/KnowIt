@@ -110,7 +110,10 @@ val questionBank: List<Question> = listOf(
         category = Category.HISTORY,
         questionText = "What ancient wonder was located in Alexandria, Egypt?",
         correctAnswer = "Lighthouse",
-        acceptedAnswers = listOf("lighthouse of alexandria", "pharos"),
+        acceptedAnswers = listOf(
+            "lighthouse of alexandria", "great lighthouse", "great lighthouse of alexandria",
+            "alexandria lighthouse", "pharos", "pharos of alexandria", "pharos lighthouse"
+        ),
         difficulty = Difficulty.MEDIUM
     ),
     // Pair 7: Geography MC

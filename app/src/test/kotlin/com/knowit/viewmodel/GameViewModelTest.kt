@@ -303,6 +303,21 @@ class GameViewModelTest {
     }
 
     @Test
+    fun `leaving loses progress only once a classic question is answered`() {
+        assertFalse(vm.state.value.losesProgressOnLeave)
+        vm.startGame()
+        assertFalse(vm.state.value.losesProgressOnLeave)
+        answerCurrent(correct = false)
+        assertTrue(vm.state.value.losesProgressOnLeave)
+        vm.goHome()
+        assertFalse(vm.state.value.losesProgressOnLeave)
+
+        vm.startDaily()
+        answerCurrent(correct = true)
+        assertFalse(vm.state.value.losesProgressOnLeave)
+    }
+
+    @Test
     fun `goHome resets phase to HOME`() {
         vm.startGame()
         vm.goHome()

@@ -54,6 +54,11 @@
     <string name="game_option_correct">Correct answer</string>
     <string name="game_option_wrong">Your answer, incorrect</string>
 
+    <string name="leave_title">Leave this game?</string>
+    <string name="leave_message">Your score so far won\'t be saved.</string>
+    <string name="leave_stay">Keep playing</string>
+    <string name="leave_confirm">Leave</string>
+
     <!-- Result -->
     <string name="result_title">Game Over!</string>
     <string name="result_grade_description">Grade: %1$s</string>

@@ -359,34 +359,37 @@ fun ResultScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.White.copy(alpha = 0.5f)
                 )
-                OutlinedButton(
-                    onClick = onHome,
+            } else {
+                Button(
+                    onClick = onPlayAgain,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp),
-                    shape = RoundedCornerShape(20.dp)
+                        .height(60.dp)
+                        .semantics { contentDescription = playAgainDescription },
+                    shape = RoundedCornerShape(20.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = KnowItPrimary),
+                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 8.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.result_home),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
+                        text = stringResource(R.string.result_play_again),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.ExtraBold,
                         color = Color.White
                     )
                 }
-            } else Button(
-                onClick = onPlayAgain,
+            }
+
+            OutlinedButton(
+                onClick = onHome,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(60.dp)
-                    .semantics { contentDescription = playAgainDescription },
-                shape = RoundedCornerShape(20.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = KnowItPrimary),
-                elevation = ButtonDefaults.buttonElevation(defaultElevation = 8.dp)
+                    .height(52.dp),
+                shape = RoundedCornerShape(20.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.result_play_again),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.ExtraBold,
+                    text = stringResource(R.string.result_home),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
             }

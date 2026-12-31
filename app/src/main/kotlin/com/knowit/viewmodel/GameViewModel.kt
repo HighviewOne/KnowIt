@@ -79,7 +79,11 @@ data class GameState(
     /** Wrong options the 50/50 removed from the current question. */
     val hiddenOptions: Set<String> = emptySet(),
     val daily: DailyStatus = DailyStatus()
-)
+) {
+    /** True if going home now would throw away answers: a classic game with at least one answered. */
+    val losesProgressOnLeave: Boolean
+        get() = phase == GamePhase.PLAYING && mode == GameMode.CLASSIC && outcomes.isNotEmpty()
+}
 
 class GameViewModel(
     private val highScoreRepository: HighScoreRepository,

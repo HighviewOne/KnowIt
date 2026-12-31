@@ -10,12 +10,16 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.knowit.ui.screens.GameScreen
 import com.knowit.ui.screens.HomeScreen
+import com.knowit.ui.screens.LeaveGameDialog
 import com.knowit.ui.screens.ResultScreen
 import com.knowit.ui.theme.KnowItTheme
 import com.knowit.viewmodel.GamePhase
@@ -43,8 +47,19 @@ class MainActivity : ComponentActivity() {
                         onPauseOrDispose { }
                     }
 
+                    // Leaving a classic game loses it, so ask first; the daily is saved after every answer.
+                    var confirmLeave by rememberSaveable { mutableStateOf(false) }
                     BackHandler(enabled = state.phase != GamePhase.HOME) {
-                        viewModel.goHome()
+                        if (state.losesProgressOnLeave) confirmLeave = true else viewModel.goHome()
+                    }
+                    if (confirmLeave && state.losesProgressOnLeave) {
+                        LeaveGameDialog(
+                            onLeave = {
+                                confirmLeave = false
+                                viewModel.goHome()
+                            },
+                            onStay = { confirmLeave = false }
+                        )
                     }
 
                     when (state.phase) {
