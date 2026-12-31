@@ -210,34 +210,40 @@ fun GameScreen(
 
             // Category pill + progress bar
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(
+                // Wraps the daily number onto its own line when large text leaves no room for it
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(
-                        text = currentQuestion.category.emoji,
-                        fontSize = 14.sp
-                    )
-                    Text(
-                        text = stringResource(currentQuestion.category.labelRes),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = categoryColor,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    if (isDaily) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
                         Text(
-                            text = "· " + stringResource(
-                                when (currentQuestion.difficulty) {
-                                    Difficulty.EASY -> R.string.difficulty_easy
-                                    Difficulty.MEDIUM -> R.string.difficulty_medium
-                                    Difficulty.HARD -> R.string.difficulty_hard
-                                }
-                            ),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = Color.White.copy(alpha = 0.6f)
+                            text = currentQuestion.category.emoji,
+                            fontSize = 14.sp
                         )
-                        Spacer(modifier = Modifier.weight(1f))
+                        Text(
+                            text = stringResource(currentQuestion.category.labelRes),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = categoryColor,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        if (isDaily) {
+                            Text(
+                                text = "· " + stringResource(
+                                    when (currentQuestion.difficulty) {
+                                        Difficulty.EASY -> R.string.difficulty_easy
+                                        Difficulty.MEDIUM -> R.string.difficulty_medium
+                                        Difficulty.HARD -> R.string.difficulty_hard
+                                    }
+                                ),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = Color.White.copy(alpha = 0.6f)
+                            )
+                        }
+                    }
+                    if (isDaily) {
                         Text(
                             text = stringResource(R.string.game_daily_label, state.dailyNumber),
                             style = MaterialTheme.typography.labelLarge,
@@ -571,7 +577,7 @@ private fun TypeInSection(
                 onClick = submit,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
+                    .heightIn(min = 52.dp),
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = KnowItPrimary),
                 enabled = text.isNotBlank()

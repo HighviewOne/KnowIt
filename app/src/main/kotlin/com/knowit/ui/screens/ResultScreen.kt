@@ -282,6 +282,8 @@ fun ResultScreen(
                                     state.daily.streak,
                                     state.daily.bestStreak
                                 ),
+                                textAlign = TextAlign.End,
+                                modifier = Modifier.padding(start = 12.dp),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = StreakGold
@@ -348,7 +350,7 @@ fun ResultScreen(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(60.dp),
+                        .heightIn(min = 60.dp),
                     shape = RoundedCornerShape(20.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = KnowItPrimary),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 8.dp)
@@ -370,7 +372,7 @@ fun ResultScreen(
                     onClick = onPlayAgain,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(60.dp)
+                        .heightIn(min = 60.dp)
                         .semantics { contentDescription = playAgainDescription },
                     shape = RoundedCornerShape(20.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = KnowItPrimary),
@@ -389,7 +391,7 @@ fun ResultScreen(
                 onClick = onHome,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(52.dp),
+                    .heightIn(min = 52.dp),
                 shape = RoundedCornerShape(20.dp)
             ) {
                 Text(
