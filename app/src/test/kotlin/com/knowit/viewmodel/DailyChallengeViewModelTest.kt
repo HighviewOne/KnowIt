@@ -7,6 +7,7 @@ import com.knowit.data.questionBank
 import com.knowit.model.DailyChallenge
 import com.knowit.model.Outcome
 import com.knowit.model.QuestionType
+import com.knowit.model.isNearMiss
 import com.knowit.model.Scoring
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -217,16 +218,40 @@ class DailyChallengeViewModelTest {
     }
 
     @Test
+    fun `flying west over the date line keeps the finished run and its streak`() {
+        val done = DailySave(
+            day = epochDay + 1, outcomes = List(10) { Outcome.CORRECT },
+            lastCompletedDay = epochDay + 1, streak = 5, bestStreak = 5
+        )
+        val vm = viewModel(done)
+        with(vm.state.value.daily) {
+            assertTrue(isDone)
+            assertEquals(5, streak)
+        }
+        vm.startDaily()
+        assertEquals(GamePhase.GAME_OVER, vm.state.value.phase)
+        assertEquals(DailyChallenge.numberFor(today) + 1, vm.state.value.dailyNumber)
+        assertTrue(saved.isEmpty())
+    }
+
+    @Test
     fun `classic games never score close`() {
-        val vm = viewModel()
+        // Only type-ins that could score close in the daily; short or numeric ones never can.
+        coEvery { dailyRepo.load() } returns DailySave()
+        val bank = questionBank.filter { q ->
+            q.type == QuestionType.MULTIPLE_CHOICE || (q.correctAnswer.length >= 6 && q.correctAnswer.none(Char::isDigit))
+        }
+        val vm = GameViewModel(highScores, dailyRepo, questionSource = bank)
         vm.startGame()
         while (vm.current().type != QuestionType.TYPE_IN) {
             vm.answer(correct = true)
             vm.advanceToNextQuestion()
         }
-        vm.updateTypeInText(vm.current().correctAnswer + "x")
+        val typo = vm.current().correctAnswer + "x"
+        assertTrue(typo, vm.current().isNearMiss(typo))
+        vm.updateTypeInText(typo)
         vm.submitTypeInAnswer()
-        assertTrue(vm.state.value.answerStatus != AnswerStatus.CLOSE)
+        assertEquals(AnswerStatus.WRONG, vm.state.value.answerStatus)
         coVerify(exactly = 0) { dailyRepo.save(any()) }
     }
 }

@@ -31,6 +31,27 @@ class AnswerMatchingTest {
     }
 
     @Test
+    fun `normalize drops accents, apostrophes and a year's era`() {
+        assertEquals("hawaii", normalizeAnswer("Hawai'i"))
+        assertEquals("hawaii", normalizeAnswer("Hawaiʻi"))
+        assertEquals("brasilia", normalizeAnswer("Brasília"))
+        listOf("476", "AD 476", "476 CE", "476 A.D.").forEach { assertEquals("476", normalizeAnswer(it)) }
+        assertEquals("476 bc", normalizeAnswer("476 BC"))
+        assertEquals("ad astra", normalizeAnswer("ad astra"))
+    }
+
+    @Test
+    fun `fair variants found in review are accepted`() {
+        mapOf(
+            2 to "1945 AD", 8 to "River Nile", 14 to "6 strings", 16 to "300,000 km/s", 50 to "Cascading Style Sheet",
+            89 to "King Henry", 122 to "Gogh", 131 to "Graphics Processing Unit", 185 to "11 players", 203 to "IBM Deep Blue"
+        ).forEach { (id, typed) ->
+            assertTrue("$id: $typed", questionBank.first { it.id == id }.accepts(typed))
+        }
+        assertFalse(questionBank.first { it.id == 83 }.accepts("1066 BC"))
+    }
+
+    @Test
     fun `accepts variants of the correct answer without listing them`() {
         val q = typeIn("Robert Downey Jr", "rdj")
         assertTrue(q.accepts("robert downey jr."))

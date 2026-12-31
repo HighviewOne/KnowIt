@@ -1,19 +1,28 @@
 package com.knowit.model
 
+import java.text.Normalizer
+
 private val LEADING_ARTICLE = Regex("""^(the|a|an)\s+""")
+private val ACCENTS = Regex("""\p{M}+""")
+private val APOSTROPHES = Regex("""['’‘`ʻʼ]""")
+private val YEAR_ERA = Regex("""^(?:(?:a ?d|c ?e) (\d+)|(\d+) (?:a ?d|c ?e))$""")
 private val NON_ALPHANUMERIC = Regex("""[^\p{L}\p{N}]+""")
 private val DIGIT_GROUP_SEPARATOR = Regex("""(?<=\d)[,.](?=\d{3}\b)""")
 
 /**
  * Canonical form for comparing typed answers: case-insensitive, ignores punctuation,
- * extra whitespace, a leading article, and thousands separators ("300,000" == "300000").
+ * accents and apostrophes ("Hawaiʻi" == "Hawaii"), extra whitespace, a leading article, thousands
+ * separators ("300,000" == "300000"), and AD/CE on a year ("AD 476" == "476").
  */
 fun normalizeAnswer(text: String): String =
-    text.lowercase()
+    Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD)
+        .replace(ACCENTS, "")
+        .replace(APOSTROPHES, "")
         .replace(DIGIT_GROUP_SEPARATOR, "")
         .replace(NON_ALPHANUMERIC, " ")
         .trim()
         .replace(LEADING_ARTICLE, "")
+        .replace(YEAR_ERA) { it.groupValues[1] + it.groupValues[2] }
 
 /** True if [input] matches the correct answer or any accepted alternative. */
 fun Question.accepts(input: String): Boolean {

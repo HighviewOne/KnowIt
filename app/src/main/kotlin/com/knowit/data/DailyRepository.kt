@@ -37,9 +37,12 @@ data class DailySave(
     fun currentStreak(today: Long): Int =
         if (lastCompletedDay != NO_DAY && lastCompletedDay >= today - 1) streak else 0
 
-    /** Records [epochDay] as finished: extends the streak if yesterday was finished too. */
+    /**
+     * Records [epochDay] as finished: extends the streak if yesterday was finished too. Finishing the
+     * day before the last finished one (flying west over the date line) leaves the streak alone.
+     */
     fun completed(epochDay: Long): DailySave {
-        if (lastCompletedDay == epochDay) return this
+        if (lastCompletedDay == epochDay || lastCompletedDay == epochDay + 1) return this
         val newStreak = if (lastCompletedDay == epochDay - 1) streak + 1 else 1
         return copy(lastCompletedDay = epochDay, streak = newStreak, bestStreak = maxOf(bestStreak, newStreak))
     }

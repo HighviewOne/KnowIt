@@ -12,6 +12,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -20,6 +21,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -80,22 +82,7 @@ fun GameScreen(
         label = "progressAnim"
     )
 
-    // Shake animation for wrong answer
     val shakeAnim = remember { Animatable(0f) }
-    LaunchedEffect(state.answerStatus) {
-        if (state.answerStatus == AnswerStatus.WRONG) {
-            repeat(4) {
-                shakeAnim.animateTo(
-                    targetValue = if (it % 2 == 0) 12f else -12f,
-                    animationSpec = tween(80, easing = LinearEasing)
-                )
-            }
-            shakeAnim.animateTo(0f, animationSpec = tween(80))
-        } else {
-            // Tapping Next mid-shake cancels the animation above, so put the card back.
-            shakeAnim.snapTo(0f)
-        }
-    }
 
     // Green glow for correct
     val glowAlpha by animateFloatAsState(
@@ -112,8 +99,15 @@ fun GameScreen(
         CorrectGreen, KnowItPrimary, StreakGold, WrongRedLight, KnowItSecondary
     )
 
+    // Question whose answer already got its animation, so rotating the phone doesn't replay it.
+    var animatedIndex by rememberSaveable { mutableIntStateOf(-1) }
+
+    // Confetti for a right answer, a shake for a wrong one
     LaunchedEffect(state.answerStatus) {
-        if (state.answerStatus == AnswerStatus.CORRECT) {
+        val alreadyShown = animatedIndex == state.currentQuestionIndex
+        if (state.answerStatus != AnswerStatus.NONE) animatedIndex = state.currentQuestionIndex
+
+        if (state.answerStatus == AnswerStatus.CORRECT && !alreadyShown) {
             confettiParticles = List(30) {
                 ConfettiParticle(
                     x = Random.nextFloat(),
@@ -130,6 +124,19 @@ fun GameScreen(
         } else if (state.answerStatus == AnswerStatus.NONE) {
             confettiActive = false
             confettiParticles = emptyList()
+        }
+
+        if (state.answerStatus == AnswerStatus.WRONG && !alreadyShown) {
+            repeat(4) {
+                shakeAnim.animateTo(
+                    targetValue = if (it % 2 == 0) 12f else -12f,
+                    animationSpec = tween(80, easing = LinearEasing)
+                )
+            }
+            shakeAnim.animateTo(0f, animationSpec = tween(80))
+        } else {
+            // Tapping Next mid-shake cancels the animation above, so put the card back.
+            shakeAnim.snapTo(0f)
         }
     }
 
@@ -498,7 +505,12 @@ private fun MultipleChoiceSection(
                         contentPadding = PaddingValues(8.dp)
                     ) {
                         Text(
-                            text = option,
+                            // A mark as well as a color, for players who can't tell the colors apart
+                            text = when {
+                                revealed && isCorrect -> "✓ $option"
+                                revealed && isSelected -> "✗ $option"
+                                else -> option
+                            },
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = textColor,
@@ -523,6 +535,14 @@ private fun TypeInSection(
     onSubmit: () -> Unit,
     isSubmitted: Boolean
 ) {
+    // Hide the keyboard on submit, or it can cover the result and the Next button.
+    val keyboard = LocalSoftwareKeyboardController.current
+    val submit = {
+        if (!isSubmitted && text.isNotBlank()) {
+            keyboard?.hide()
+            onSubmit()
+        }
+    }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedTextField(
             value = text,
@@ -532,10 +552,10 @@ private fun TypeInSection(
             readOnly = isSubmitted,
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { if (!isSubmitted) onSubmit() }),
+            keyboardActions = KeyboardActions(onDone = { submit() }),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = KnowItPrimary,
-                unfocusedBorderColor = Color.White.copy(alpha = 0.3f),
+                unfocusedBorderColor = Color.White.copy(alpha = 0.45f),
                 focusedLabelColor = KnowItSecondary,
                 unfocusedLabelColor = Color.White.copy(alpha = 0.5f),
                 focusedTextColor = Color.White,
@@ -548,7 +568,7 @@ private fun TypeInSection(
 
         if (!isSubmitted) {
             Button(
-                onClick = onSubmit,
+                onClick = submit,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
@@ -586,8 +606,7 @@ private fun FeedbackRow(
                 else -> WrongRed.copy(alpha = 0.15f)
             }
         ),
-        shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+        shape = RoundedCornerShape(16.dp)
     ) {
         Row(
             modifier = Modifier
@@ -596,7 +615,11 @@ private fun FeedbackRow(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
+            ) {
                 if (isCorrect) {
                     Text(
                         text = stringResource(
@@ -643,7 +666,8 @@ private fun FeedbackRow(
                     text = stringResource(R.string.game_next),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White
+                    // White on this green is too faint (2.5:1)
+                    color = if (isCorrect) KnowItBackground else Color.White
                 )
             }
         }

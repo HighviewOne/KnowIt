@@ -39,7 +39,7 @@ val questionBank: List<Question> = listOf(
         category = Category.POP_CULTURE,
         questionText = "Who played Iron Man in the Marvel Cinematic Universe?",
         correctAnswer = "Robert Downey Jr",
-        acceptedAnswers = listOf("rdj", "robert downey")
+        acceptedAnswers = listOf("rdj", "robert downey", "robert downey junior", "downey", "downey jr")
     ),
     // Pair 3: Tech MC
     Question(
@@ -72,9 +72,9 @@ val questionBank: List<Question> = listOf(
         id = 8,
         type = QuestionType.TYPE_IN,
         category = Category.GEOGRAPHY,
-        questionText = "What is the longest river in the world?",
+        questionText = "Which river is traditionally listed as the longest in the world?",
         correctAnswer = "Nile",
-        acceptedAnswers = listOf("nile river")
+        acceptedAnswers = listOf("nile river", "river nile")
     ),
     // Pair 5: Pop Culture MC
     Question(
@@ -83,7 +83,7 @@ val questionBank: List<Question> = listOf(
         category = Category.POP_CULTURE,
         questionText = "Which movie won the first Academy Award for Best Picture?",
         correctAnswer = "Wings",
-        options = listOf("Wings", "Sunrise", "The Jazz Singer", "7th Heaven"),
+        options = listOf("Wings", "The Broadway Melody", "The Jazz Singer", "7th Heaven"),
         difficulty = Difficulty.HARD
     ),
     // Pair 5: Tech TypeIn
@@ -112,7 +112,8 @@ val questionBank: List<Question> = listOf(
         correctAnswer = "Lighthouse",
         acceptedAnswers = listOf(
             "lighthouse of alexandria", "great lighthouse", "great lighthouse of alexandria",
-            "alexandria lighthouse", "pharos", "pharos of alexandria", "pharos lighthouse"
+            "alexandria lighthouse", "pharos", "pharos of alexandria", "pharos lighthouse",
+            "lighthouse of pharos"
         ),
         difficulty = Difficulty.MEDIUM
     ),
@@ -133,7 +134,7 @@ val questionBank: List<Question> = listOf(
         category = Category.POP_CULTURE,
         questionText = "How many strings does a standard guitar have?",
         correctAnswer = "6",
-        acceptedAnswers = listOf("six")
+        acceptedAnswers = listOf("six", "6 strings", "six strings")
     ),
     // Pair 8: Tech MC
     Question(
@@ -149,9 +150,9 @@ val questionBank: List<Question> = listOf(
         id = 16,
         type = QuestionType.TYPE_IN,
         category = Category.SCIENCE,
-        questionText = "What is the speed of light in km/s (approximate whole number)?",
+        questionText = "What is the speed of light in a vacuum, in km/s (approximate whole number)?",
         correctAnswer = "300000",
-        acceptedAnswers = listOf("299792"),
+        acceptedAnswers = listOf("299792", "300000 km/s", "299792 km/s"),
         difficulty = Difficulty.MEDIUM
     ),
     // Pair 9: History MC
@@ -171,7 +172,7 @@ val questionBank: List<Question> = listOf(
         category = Category.GEOGRAPHY,
         questionText = "What is the smallest country in the world?",
         correctAnswer = "Vatican City",
-        acceptedAnswers = listOf("vatican", "holy see")
+        acceptedAnswers = listOf("vatican", "holy see", "vatican city state", "state of vatican city")
     ),
     // Pair 10: Pop Culture MC
     Question(
@@ -228,7 +229,7 @@ val questionBank: List<Question> = listOf(
         category = Category.SCIENCE,
         questionText = "What force keeps the planets in orbit around the Sun?",
         correctAnswer = "Gravity",
-        acceptedAnswers = listOf("gravitation")
+        acceptedAnswers = listOf("gravitation", "gravitational force", "gravitational pull")
     ),
     Question(
         id = 26,
@@ -268,7 +269,7 @@ val questionBank: List<Question> = listOf(
         category = Category.HISTORY,
         questionText = "Which civilization built Machu Picchu?",
         correctAnswer = "Inca",
-        acceptedAnswers = listOf("incas", "inca empire")
+        acceptedAnswers = listOf("incas", "inca empire", "incan", "incan empire")
     ),
     Question(
         id = 31,
@@ -283,7 +284,10 @@ val questionBank: List<Question> = listOf(
         category = Category.HISTORY,
         questionText = "Which queen reigned over the United Kingdom from 1952 to 2022?",
         correctAnswer = "Elizabeth II",
-        acceptedAnswers = listOf("elizabeth", "queen elizabeth", "queen elizabeth ii", "elizabeth 2", "elizabeth the second")
+        acceptedAnswers = listOf(
+            "elizabeth", "queen elizabeth", "queen elizabeth ii", "elizabeth 2", "elizabeth the second",
+            "queen elizabeth the second", "queen elizabeth 2"
+        )
     ),
     // ── Geography (added 2026-10) ──
     Question(
@@ -316,7 +320,7 @@ val questionBank: List<Question> = listOf(
         category = Category.GEOGRAPHY,
         questionText = "What is the tallest mountain on Earth above sea level?",
         correctAnswer = "Mount Everest",
-        acceptedAnswers = listOf("everest", "mt everest", "sagarmatha", "chomolungma")
+        acceptedAnswers = listOf("everest", "mt everest", "sagarmatha", "chomolungma", "qomolangma")
     ),
     Question(
         id = 37,
@@ -337,7 +341,7 @@ val questionBank: List<Question> = listOf(
         id = 39,
         type = QuestionType.MULTIPLE_CHOICE,
         category = Category.POP_CULTURE,
-        questionText = "What is the name of the wizarding school in the Harry Potter books?",
+        questionText = "Which wizarding school does Harry Potter attend?",
         correctAnswer = "Hogwarts",
         options = listOf("Hogwarts", "Durmstrang", "Beauxbatons", "Ilvermorny")
     ),
@@ -371,7 +375,7 @@ val questionBank: List<Question> = listOf(
         category = Category.POP_CULTURE,
         questionText = "What is the name of Mickey Mouse's girlfriend?",
         correctAnswer = "Minnie Mouse",
-        acceptedAnswers = listOf("minnie")
+        acceptedAnswers = listOf("minnie", "minerva mouse")
     ),
     Question(
         id = 44,
@@ -425,7 +429,7 @@ val questionBank: List<Question> = listOf(
         category = Category.TECH,
         questionText = "Alongside HTML, which language is used to style the look of web pages?",
         correctAnswer = "CSS",
-        acceptedAnswers = listOf("cascading style sheets")
+        acceptedAnswers = listOf("cascading style sheets", "cascading style sheet")
     ),
     // ── Science (added 2026-11) ──
     Question(
@@ -450,7 +454,7 @@ val questionBank: List<Question> = listOf(
         id = 53,
         type = QuestionType.MULTIPLE_CHOICE,
         category = Category.SCIENCE,
-        questionText = "Which metal is liquid at room temperature?",
+        questionText = "Which metal is liquid at 20 °C?",
         correctAnswer = "Mercury",
         options = listOf("Mercury", "Gallium", "Tin", "Lead"),
         difficulty = Difficulty.MEDIUM
@@ -548,7 +552,7 @@ val questionBank: List<Question> = listOf(
         category = Category.SCIENCE,
         questionText = "What is the hardest substance in the human body?",
         correctAnswer = "Tooth enamel",
-        acceptedAnswers = listOf("enamel"),
+        acceptedAnswers = listOf("enamel", "dental enamel", "teeth enamel"),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -566,7 +570,7 @@ val questionBank: List<Question> = listOf(
         category = Category.SCIENCE,
         questionText = "How many chromosomes are in a typical human body cell?",
         correctAnswer = "46",
-        acceptedAnswers = listOf("forty six", "23 pairs"),
+        acceptedAnswers = listOf("forty six", "23 pairs", "46 chromosomes", "twenty three pairs"),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -575,7 +579,7 @@ val questionBank: List<Question> = listOf(
         category = Category.SCIENCE,
         questionText = "What is the nearest large spiral galaxy to the Milky Way?",
         correctAnswer = "Andromeda",
-        acceptedAnswers = listOf("andromeda galaxy", "m31", "messier 31"),
+        acceptedAnswers = listOf("andromeda galaxy", "m31", "messier 31", "m 31"),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -662,7 +666,7 @@ val questionBank: List<Question> = listOf(
         id = 77,
         type = QuestionType.MULTIPLE_CHOICE,
         category = Category.HISTORY,
-        questionText = "How many years did the Hundred Years' War (1337–1453) actually last?",
+        questionText = "How many years did the Hundred Years' War actually last?",
         correctAnswer = "116",
         options = listOf("116", "100", "99", "130"),
         difficulty = Difficulty.HARD
@@ -700,7 +704,7 @@ val questionBank: List<Question> = listOf(
         category = Category.HISTORY,
         questionText = "Name a Roman town buried by the eruption of Mount Vesuvius in AD 79.",
         correctAnswer = "Pompeii",
-        acceptedAnswers = listOf("herculaneum", "stabiae", "oplontis"),
+        acceptedAnswers = listOf("herculaneum", "stabiae", "oplontis", "pompei"),
         difficulty = Difficulty.EASY
     ),
     Question(
@@ -725,7 +729,7 @@ val questionBank: List<Question> = listOf(
         category = Category.HISTORY,
         questionText = "Which queen of France was executed by guillotine in 1793?",
         correctAnswer = "Marie Antoinette",
-        acceptedAnswers = listOf("antoinette", "queen marie antoinette"),
+        acceptedAnswers = listOf("antoinette", "queen marie antoinette", "queen antoinette"),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -734,7 +738,7 @@ val questionBank: List<Question> = listOf(
         category = Category.HISTORY,
         questionText = "What was the name of the first artificial satellite, launched by the Soviet Union in 1957?",
         correctAnswer = "Sputnik",
-        acceptedAnswers = listOf("sputnik 1"),
+        acceptedAnswers = listOf("sputnik 1", "sputnik i", "sputnik one"),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -760,7 +764,10 @@ val questionBank: List<Question> = listOf(
         category = Category.HISTORY,
         questionText = "Who was the last tsar of Russia?",
         correctAnswer = "Nicholas II",
-        acceptedAnswers = listOf("tsar nicholas ii", "czar nicholas ii", "nicholas 2", "nicholas the second", "tsar nicholas", "nicholas"),
+        acceptedAnswers = listOf(
+            "tsar nicholas ii", "czar nicholas ii", "nicholas 2", "nicholas the second", "tsar nicholas",
+            "nicholas", "czar nicholas", "tsar nicholas 2", "czar nicholas 2", "nicholas romanov"
+        ),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -769,7 +776,10 @@ val questionBank: List<Question> = listOf(
         category = Category.HISTORY,
         questionText = "Which English king had six wives?",
         correctAnswer = "Henry VIII",
-        acceptedAnswers = listOf("king henry viii", "henry 8", "henry the eighth", "henry"),
+        acceptedAnswers = listOf(
+            "king henry viii", "henry 8", "henry the eighth", "henry", "king henry", "king henry 8",
+            "king henry the eighth"
+        ),
         difficulty = Difficulty.EASY
     ),
     Question(
@@ -778,7 +788,6 @@ val questionBank: List<Question> = listOf(
         category = Category.HISTORY,
         questionText = "In what year is the Western Roman Empire traditionally said to have fallen?",
         correctAnswer = "476",
-        acceptedAnswers = listOf("476 ad", "ad 476"),
         difficulty = Difficulty.HARD
     ),
     // ── Geography (added 2026-11) ──
@@ -877,7 +886,7 @@ val questionBank: List<Question> = listOf(
         category = Category.GEOGRAPHY,
         questionText = "What is the longest mountain range on land?",
         correctAnswer = "Andes",
-        acceptedAnswers = listOf("andes mountains"),
+        acceptedAnswers = listOf("andes mountains", "andes range", "andes mountain range"),
         difficulty = Difficulty.HARD
     ),
     Question(
@@ -900,7 +909,7 @@ val questionBank: List<Question> = listOf(
         id = 104,
         type = QuestionType.TYPE_IN,
         category = Category.GEOGRAPHY,
-        questionText = "Which salt lake between Israel and Jordan has the lowest shoreline on land?",
+        questionText = "Which salt lake bordered by Israel, the West Bank and Jordan has the lowest shoreline on land?",
         correctAnswer = "Dead Sea",
         difficulty = Difficulty.MEDIUM
     ),
@@ -1000,6 +1009,7 @@ val questionBank: List<Question> = listOf(
         category = Category.POP_CULTURE,
         questionText = "What is the name of Black Panther's fictional African homeland?",
         correctAnswer = "Wakanda",
+        acceptedAnswers = listOf("kingdom of wakanda"),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -1026,7 +1036,7 @@ val questionBank: List<Question> = listOf(
         category = Category.POP_CULTURE,
         questionText = "Which composer wrote the 'Moonlight' Sonata?",
         correctAnswer = "Ludwig van Beethoven",
-        acceptedAnswers = listOf("beethoven", "van beethoven"),
+        acceptedAnswers = listOf("beethoven", "van beethoven", "ludwig beethoven"),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -1035,7 +1045,7 @@ val questionBank: List<Question> = listOf(
         category = Category.POP_CULTURE,
         questionText = "How many squares are on a chessboard?",
         correctAnswer = "64",
-        acceptedAnswers = listOf("sixty four"),
+        acceptedAnswers = listOf("sixty four", "64 squares"),
         difficulty = Difficulty.EASY
     ),
     Question(
@@ -1060,7 +1070,7 @@ val questionBank: List<Question> = listOf(
         category = Category.POP_CULTURE,
         questionText = "Which Dutch painter cut off part of his own ear in 1888?",
         correctAnswer = "Vincent van Gogh",
-        acceptedAnswers = listOf("van gogh"),
+        acceptedAnswers = listOf("van gogh", "gogh"),
         difficulty = Difficulty.MEDIUM
     ),
     // ── Tech (added 2026-11) ──
@@ -1142,6 +1152,7 @@ val questionBank: List<Question> = listOf(
         category = Category.TECH,
         questionText = "What does 'GPU' stand for?",
         correctAnswer = "Graphics Processing Unit",
+        acceptedAnswers = listOf("graphic processing unit", "graphical processing unit"),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -1167,6 +1178,7 @@ val questionBank: List<Question> = listOf(
         category = Category.TECH,
         questionText = "Which company makes the Windows operating system?",
         correctAnswer = "Microsoft",
+        acceptedAnswers = listOf("microsoft corporation"),
         difficulty = Difficulty.EASY
     ),
     Question(
@@ -1175,7 +1187,7 @@ val questionBank: List<Question> = listOf(
         category = Category.TECH,
         questionText = "Who created the Linux kernel?",
         correctAnswer = "Linus Torvalds",
-        acceptedAnswers = listOf("torvalds"),
+        acceptedAnswers = listOf("torvalds", "linus"),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -1192,7 +1204,7 @@ val questionBank: List<Question> = listOf(
         category = Category.TECH,
         questionText = "How many bits are in an IPv4 address?",
         correctAnswer = "32",
-        acceptedAnswers = listOf("thirty two"),
+        acceptedAnswers = listOf("thirty two", "32 bits"),
         difficulty = Difficulty.HARD
     ),
     Question(
@@ -1316,7 +1328,7 @@ val questionBank: List<Question> = listOf(
         category = Category.SCIENCE,
         questionText = "How many hearts does an octopus have?",
         correctAnswer = "3",
-        acceptedAnswers = listOf("three"),
+        acceptedAnswers = listOf("three", "3 hearts", "three hearts"),
         difficulty = Difficulty.MEDIUM
     ),
     // ── History (batch 3, 2026-11) ──
@@ -1405,7 +1417,7 @@ val questionBank: List<Question> = listOf(
         category = Category.HISTORY,
         questionText = "Which Indian independence leader led the Salt March of 1930?",
         correctAnswer = "Mahatma Gandhi",
-        acceptedAnswers = listOf("gandhi", "mohandas gandhi", "mohandas karamchand gandhi"),
+        acceptedAnswers = listOf("gandhi", "mohandas gandhi", "mohandas karamchand gandhi", "mahatma"),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -1431,7 +1443,7 @@ val questionBank: List<Question> = listOf(
         category = Category.HISTORY,
         questionText = "Who was the first female prime minister of the United Kingdom?",
         correctAnswer = "Margaret Thatcher",
-        acceptedAnswers = listOf("thatcher"),
+        acceptedAnswers = listOf("thatcher", "maggie thatcher"),
         difficulty = Difficulty.EASY
     ),
     // ── Geography (batch 3, 2026-11) ──
@@ -1607,7 +1619,7 @@ val questionBank: List<Question> = listOf(
         category = Category.POP_CULTURE,
         questionText = "Who is Sherlock Holmes's archenemy?",
         correctAnswer = "Professor Moriarty",
-        acceptedAnswers = listOf("moriarty", "james moriarty"),
+        acceptedAnswers = listOf("moriarty", "james moriarty", "professor james moriarty", "prof moriarty"),
         difficulty = Difficulty.MEDIUM
     ),
     Question(
@@ -1616,7 +1628,7 @@ val questionBank: List<Question> = listOf(
         category = Category.POP_CULTURE,
         questionText = "How many players does each team have on the field in a soccer match?",
         correctAnswer = "11",
-        acceptedAnswers = listOf("eleven"),
+        acceptedAnswers = listOf("eleven", "11 players", "eleven players"),
         difficulty = Difficulty.EASY
     ),
     Question(
@@ -1740,6 +1752,7 @@ val questionBank: List<Question> = listOf(
         category = Category.TECH,
         questionText = "What is the hexadecimal number FF in decimal?",
         correctAnswer = "255",
+        acceptedAnswers = listOf("two hundred fifty five", "two hundred and fifty five"),
         difficulty = Difficulty.HARD
     ),
     Question(
@@ -1748,6 +1761,7 @@ val questionBank: List<Question> = listOf(
         category = Category.TECH,
         questionText = "Which company makes the iPhone?",
         correctAnswer = "Apple",
+        acceptedAnswers = listOf("apple inc"),
         difficulty = Difficulty.EASY
     ),
     Question(
@@ -1772,6 +1786,7 @@ val questionBank: List<Question> = listOf(
         category = Category.TECH,
         questionText = "Which IBM computer beat world chess champion Garry Kasparov in 1997?",
         correctAnswer = "Deep Blue",
+        acceptedAnswers = listOf("ibm deep blue"),
         difficulty = Difficulty.MEDIUM
     )
 )
