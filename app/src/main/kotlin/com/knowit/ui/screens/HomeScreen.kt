@@ -228,6 +228,15 @@ private fun DailyCard(daily: DailyStatus, onPlayDaily: () -> Unit) {
                     color = StreakGold
                 )
             }
+            if (daily.hasHistory) DailyWeek(daily.week)
+            daily.yesterday?.let { result ->
+                Text(
+                    text = stringResource(R.string.home_daily_yesterday, result.correct, result.total, result.score),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White.copy(alpha = 0.7f),
+                    textAlign = TextAlign.Center
+                )
+            }
             OutlinedButton(
                 onClick = onPlayDaily,
                 modifier = Modifier
