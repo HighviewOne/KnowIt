@@ -289,6 +289,32 @@ fun ResultScreen(
                                 color = StreakGold
                             )
                         }
+                        Row(
+                            modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = stringResource(R.string.result_daily_best),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = StreakGold.copy(alpha = 0.8f),
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(
+                                text = stringResource(R.string.points, state.daily.bestScore),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = StreakGold
+                            )
+                        }
+                        if (state.daily.hasHistory) {
+                            HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
+                            Text(
+                                text = stringResource(R.string.result_daily_week),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = Color.White.copy(alpha = 0.7f)
+                            )
+                            DailyWeek(state.daily.week, Modifier.align(Alignment.CenterHorizontally))
+                        }
                     }
 
                     // Best score (classic games only)

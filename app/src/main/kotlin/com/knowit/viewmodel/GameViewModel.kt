@@ -42,6 +42,9 @@ enum class AnswerStatus {
     WRONG
 }
 
+/** A finished daily challenge, for looking back. */
+data class DailyResult(val correct: Int, val total: Int, val score: Int)
+
 /** Today's daily challenge as the home screen shows it. */
 data class DailyStatus(
     val number: Int = 1,
@@ -49,8 +52,17 @@ data class DailyStatus(
     val total: Int = DailyChallenge.QUESTION_COUNT,
     val score: Int = 0,
     val streak: Int = 0,
-    val bestStreak: Int = 0
+    val bestStreak: Int = 0,
+    /** The last [DAYS_SHOWN] days, oldest first and ending today; null where no challenge was finished. */
+    val week: List<DailyResult?> = emptyList(),
+    val bestScore: Int = 0
 ) {
+    companion object {
+        const val DAYS_SHOWN = 7
+    }
+
+    val hasHistory: Boolean get() = week.any { it != null }
+    val yesterday: DailyResult? get() = week.getOrNull(week.size - 2)
     val isDone: Boolean get() = answered >= total
     val isInProgress: Boolean get() = answered in 1 until total
 }
@@ -144,7 +156,13 @@ class GameViewModel(
             total = DailyChallenge.questionsFor(date, questionSource).size,
             score = Scoring.tally(outcomes).first,
             streak = save.currentStreak(date.toEpochDay()),
-            bestStreak = save.bestStreak
+            bestStreak = save.bestStreak,
+            week = (DailyStatus.DAYS_SHOWN - 1 downTo 0).map { daysAgo ->
+                save.history[date.toEpochDay() - daysAgo]?.let { run ->
+                    DailyResult(run.count { it == Outcome.CORRECT }, run.size, Scoring.tally(run).first)
+                }
+            },
+            bestScore = save.bestScore
         )
         _state.update { it.copy(daily = status) }
     }

@@ -27,6 +27,9 @@
     <string name="home_daily_in_progress">In progress: %1$d / %2$d answered</string>
     <string name="home_daily_done">Done for today: %1$d pts. New challenge at midnight.</string>
     <string name="home_daily_streak">🔥 %1$d-day streak</string>
+    <string name="home_daily_yesterday">Yesterday: %1$d/%2$d, %3$d pts</string>
+    <string name="daily_week_description">Correct answers in the last 7 days, ending today: %1$s</string>
+    <string name="daily_week_missed">none</string>
     <string name="home_daily_play">Play today\'s challenge</string>
     <string name="home_daily_continue">Continue</string>
     <string name="home_daily_see_result">See result</string>
@@ -80,6 +83,8 @@
     <string name="result_daily_title">Daily #%1$d</string>
     <string name="result_daily_streak">Daily streak</string>
     <string name="result_daily_streak_value">🔥 %1$d (best %2$d)</string>
+    <string name="result_daily_best">Best daily score</string>
+    <string name="result_daily_week">Last 7 days</string>
     <string name="result_daily_next">New challenge at midnight</string>
     <string name="result_share">Share result</string>
     <string name="result_share_chooser">Share your result</string>

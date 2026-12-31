@@ -53,7 +53,7 @@ Scored the same way, plus:
 | Type-in one typo away (answers of 6+ letters, no numbers, first letter right) | +5 · streak resets |
 | 50/50 (once per day, on a multiple-choice question) | removes two wrong answers, full points still available |
 
-**Max possible score: 145 pts** (all 10 correct, full streak). The daily score doesn't count toward the high score. Progress is saved after every answer, so leaving the app resumes the challenge where you left off. The day turns over at local midnight.
+**Max possible score: 145 pts** (all 10 correct, full streak). The daily score doesn't count toward the high score. Progress is saved after every answer, so leaving the app resumes the challenge where you left off. The day turns over at local midnight. The home and result screens show your last seven days, and the result screen your best daily score; 30 days are kept on the phone.
 
 ## Screens
 
@@ -137,6 +137,7 @@ app/src/main/
         └── screens/
             ├── HomeScreen.kt          # Animated home with entrance effects
             ├── GameScreen.kt          # Confetti, shake, glow animations
+            ├── DailyWeek.kt           # Last seven daily results
             ├── LeaveGameDialog.kt     # Asks before dropping a classic game
             └── ResultScreen.kt        # Grade, accuracy, high-score display
 

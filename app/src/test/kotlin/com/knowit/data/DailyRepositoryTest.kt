@@ -49,7 +49,9 @@ class DailyRepositoryTest {
             fiftyFiftyIndex = 2,
             lastCompletedDay = 19_999,
             streak = 4,
-            bestStreak = 9
+            bestStreak = 9,
+            history = mapOf(19_998L to List(10) { Outcome.WRONG }, 19_999L to List(10) { Outcome.CORRECT }),
+            bestScore = 145
         )
         repo.save(save)
         assertEquals(save, repo.load())
@@ -75,6 +77,33 @@ class DailyRepositoryTest {
         assertEquals(2, save.currentStreak(today = 102)) // today not played yet
         assertEquals(0, save.currentStreak(today = 103))
         assertEquals(0, DailySave().currentStreak(today = 103))
+    }
+
+    @Test
+    fun `finished runs join the history and only the latest days are kept`() {
+        var save = DailySave()
+        for (day in 100L until 140L) {
+            val outcomes = List(10) { if (day == 100L || it < 5) Outcome.CORRECT else Outcome.WRONG }
+            save = save.copy(day = day, outcomes = outcomes).completed(day)
+        }
+        assertEquals((110L until 140L).toSet(), save.history.keys)
+        assertEquals(5, save.history.getValue(139).count { it == Outcome.CORRECT })
+        assertEquals(145, save.bestScore) // day 100 has left the history but is still the best
+    }
+
+    @Test
+    fun `a run finished before history existed is added on load`() = runBlocking {
+        val run = List(10) { Outcome.CORRECT }
+        repo.save(DailySave(day = 200, outcomes = run, lastCompletedDay = 200, streak = 1, bestStreak = 1))
+        val loaded = repo.load()
+        assertEquals(mapOf(200L to run), loaded.history)
+        assertEquals(145, loaded.bestScore)
+    }
+
+    @Test
+    fun `an unfinished run is not in the history`() = runBlocking {
+        repo.save(DailySave(day = 200, outcomes = listOf(Outcome.CORRECT), lastCompletedDay = 199))
+        assertEquals(emptyMap<Long, List<Outcome>>(), repo.load().history)
     }
 
     @Test

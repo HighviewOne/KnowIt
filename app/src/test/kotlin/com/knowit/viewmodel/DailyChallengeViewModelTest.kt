@@ -217,6 +217,29 @@ class DailyChallengeViewModelTest {
     }
 
     @Test
+    fun `the last seven days end today and leave gaps for missed days`() {
+        val eight = List(10) { if (it < 8) Outcome.CORRECT else Outcome.WRONG }
+        val vm = viewModel(
+            DailySave(history = mapOf(epochDay - 7 to eight, epochDay - 6 to eight, epochDay - 1 to eight), bestScore = 130)
+        )
+        with(vm.state.value.daily) {
+            assertEquals(listOf(8, null, null, null, null, 8, null), week.map { it?.correct })
+            assertEquals(DailyResult(correct = 8, total = 10, score = 115), yesterday)
+            assertEquals(130, bestScore)
+        }
+        vm.startDaily()
+        repeat(DailyChallenge.QUESTION_COUNT) {
+            vm.answer(correct = true)
+            vm.advanceToNextQuestion()
+        }
+        with(vm.state.value.daily) {
+            assertEquals(10, week.last()?.correct)
+            assertEquals(145, bestScore)
+        }
+        assertEquals(10, saved.last().history.getValue(epochDay).size)
+    }
+
+    @Test
     fun `flying west over the date line keeps the finished run and its streak`() {
         val done = DailySave(
             day = epochDay + 1, outcomes = List(10) { Outcome.CORRECT },
