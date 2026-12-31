@@ -15,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -24,6 +25,7 @@ import androidx.compose.ui.unit.sp
 import com.knowit.R
 import android.content.Intent
 import com.knowit.model.DailyChallenge
+import com.knowit.model.Outcome
 import com.knowit.model.Scoring
 import com.knowit.ui.theme.*
 import com.knowit.viewmodel.GameMode
@@ -49,8 +51,7 @@ private fun gradeColor(grade: String): Color = when {
     grade.startsWith("A") -> CorrectGreen
     grade.startsWith("B") -> ScienceColor
     grade.startsWith("C") -> StreakGold
-    grade.startsWith("D") -> WrongRedLight
-    else -> WrongRed
+    else -> WrongRedLight
 }
 
 @Composable
@@ -101,7 +102,12 @@ fun ResultScreen(
 
     val gradeDescription = stringResource(R.string.result_grade_description, grade)
     val newHighScoreDescription = stringResource(R.string.result_new_high_score_description)
-    val scoreDescription = stringResource(R.string.result_score_description, state.score, accuracy)
+    val gridDescription = stringResource(
+        R.string.result_grid_description,
+        state.outcomes.count { it == Outcome.CORRECT },
+        state.outcomes.count { it == Outcome.CLOSE },
+        state.outcomes.count { it == Outcome.WRONG }
+    )
     val playAgainDescription = stringResource(R.string.result_play_again_description)
 
     Box(
@@ -159,6 +165,7 @@ fun ResultScreen(
                     text = DailyChallenge.grid(state.outcomes),
                     fontSize = 22.sp,
                     letterSpacing = 2.sp,
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = gridDescription },
                     textAlign = TextAlign.Center
                 )
             }
@@ -190,9 +197,7 @@ fun ResultScreen(
             Card(
                 colors = CardDefaults.cardColors(containerColor = KnowItCard),
                 shape = RoundedCornerShape(20.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .semantics { contentDescription = scoreDescription }
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier.padding(24.dp),
@@ -200,7 +205,7 @@ fun ResultScreen(
                 ) {
                     // Final score
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -221,7 +226,7 @@ fun ResultScreen(
 
                     // Correct answers
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
@@ -239,7 +244,7 @@ fun ResultScreen(
 
                     // Accuracy
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
@@ -263,7 +268,7 @@ fun ResultScreen(
                     if (isDaily) {
                         HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
@@ -288,7 +293,7 @@ fun ResultScreen(
                     if (!isDaily && state.highScore > 0) {
                         HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Text(
@@ -359,34 +364,37 @@ fun ResultScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.White.copy(alpha = 0.5f)
                 )
-                OutlinedButton(
-                    onClick = onHome,
+            } else {
+                Button(
+                    onClick = onPlayAgain,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(52.dp),
-                    shape = RoundedCornerShape(20.dp)
+                        .height(60.dp)
+                        .semantics { contentDescription = playAgainDescription },
+                    shape = RoundedCornerShape(20.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = KnowItPrimary),
+                    elevation = ButtonDefaults.buttonElevation(defaultElevation = 8.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.result_home),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
+                        text = stringResource(R.string.result_play_again),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.ExtraBold,
                         color = Color.White
                     )
                 }
-            } else Button(
-                onClick = onPlayAgain,
+            }
+
+            OutlinedButton(
+                onClick = onHome,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(60.dp)
-                    .semantics { contentDescription = playAgainDescription },
-                shape = RoundedCornerShape(20.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = KnowItPrimary),
-                elevation = ButtonDefaults.buttonElevation(defaultElevation = 8.dp)
+                    .height(52.dp),
+                shape = RoundedCornerShape(20.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.result_play_again),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.ExtraBold,
+                    text = stringResource(R.string.result_home),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
             }

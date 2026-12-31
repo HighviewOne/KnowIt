@@ -10,6 +10,7 @@ import com.knowit.model.QuestionType
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -241,6 +242,7 @@ class GameViewModelTest {
         val seeded = GameViewModel(repo, dailyRepo, random = Random(42))
         seeded.startGame()
         val first = seeded.state.value.questions.map { it.id }.toSet()
+        seeded.goHome()
         seeded.startGame()
         val second = seeded.state.value.questions.map { it.id }.toSet()
 
@@ -300,6 +302,41 @@ class GameViewModelTest {
             assertFalse(isNewHighScore)
             assertEquals(295, highScore)
         }
+    }
+
+    @Test
+    fun `a second tap on Play does not reshuffle the game`() {
+        vm.startGame()
+        val questions = vm.state.value.questions
+        vm.startGame()
+        assertEquals(questions, vm.state.value.questions)
+    }
+
+    @Test
+    fun `a slow daily load does not take over a classic game`() {
+        val slowSave = CompletableDeferred<DailySave>()
+        coEvery { dailyRepo.load() } coAnswers { slowSave.await() }
+        vm = GameViewModel(repo, dailyRepo)
+        vm.startDaily()
+        vm.startGame()
+        slowSave.complete(DailySave())
+        assertEquals(GameMode.CLASSIC, vm.state.value.mode)
+        assertEquals(20, vm.state.value.questions.size)
+    }
+
+    @Test
+    fun `leaving loses progress only once a classic question is answered`() {
+        assertFalse(vm.state.value.losesProgressOnLeave)
+        vm.startGame()
+        assertFalse(vm.state.value.losesProgressOnLeave)
+        answerCurrent(correct = false)
+        assertTrue(vm.state.value.losesProgressOnLeave)
+        vm.goHome()
+        assertFalse(vm.state.value.losesProgressOnLeave)
+
+        vm.startDaily()
+        answerCurrent(correct = true)
+        assertFalse(vm.state.value.losesProgressOnLeave)
     }
 
     @Test

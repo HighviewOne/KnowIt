@@ -29,10 +29,10 @@
 - **20 questions per game**, drawn from a bank of 203 across 5 categories, tagged easy, medium or hard: 🔬 Science · 📜 History · 🌍 Geography · 🎬 Pop Culture · 💻 Tech
 - Alternating **Multiple Choice** and **Type-In** question formats, freshly drawn and shuffled every game
 - **Streak scoring** — rack up bonuses for consecutive correct answers
-- **Daily Challenge** — the same 10 questions for everyone each day, easy to hard, one try a day, with a daily streak, a one-time 50/50, and a shareable result grid. Works offline: the questions are picked from the date.
+- **Daily Challenge** — the same 10 questions for everyone each day, easy to hard, one try a day, with a daily streak, a one-time 50/50, and a shareable result grid. Works offline: the questions are picked from the date, and a question rests for several days before it comes back.
 - **Persistent high score** stored with Jetpack DataStore
 - Polished animations: confetti, card shake, green glow, animated score counter
-- Adaptive icon · accessibility labels · edge-to-edge layout · system Back returns to the home screen
+- Adaptive icon · accessibility labels · edge-to-edge layout · system Back returns to the home screen (and asks before dropping a game in progress)
 
 ## Gameplay
 
@@ -137,6 +137,7 @@ app/src/main/
         └── screens/
             ├── HomeScreen.kt          # Animated home with entrance effects
             ├── GameScreen.kt          # Confetti, shake, glow animations
+            ├── LeaveGameDialog.kt     # Asks before dropping a classic game
             └── ResultScreen.kt        # Grade, accuracy, high-score display
 
 app/src/main/res/values/strings.xml    # All UI text

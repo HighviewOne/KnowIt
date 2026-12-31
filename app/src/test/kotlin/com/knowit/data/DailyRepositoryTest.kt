@@ -70,6 +70,7 @@ class DailyRepositoryTest {
     @Test
     fun `current streak lapses after a missed day`() {
         val save = DailySave().completed(100).completed(101)
+        assertSame(save, save.completed(100)) // crossed the date line westward: streak kept
         assertEquals(2, save.currentStreak(today = 101))
         assertEquals(2, save.currentStreak(today = 102)) // today not played yet
         assertEquals(0, save.currentStreak(today = 103))

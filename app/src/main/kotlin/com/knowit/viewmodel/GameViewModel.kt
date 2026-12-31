@@ -79,7 +79,11 @@ data class GameState(
     /** Wrong options the 50/50 removed from the current question. */
     val hiddenOptions: Set<String> = emptySet(),
     val daily: DailyStatus = DailyStatus()
-)
+) {
+    /** True if going home now would throw away answers: a classic game with at least one answered. */
+    val losesProgressOnLeave: Boolean
+        get() = phase == GamePhase.PLAYING && mode == GameMode.CLASSIC && outcomes.isNotEmpty()
+}
 
 class GameViewModel(
     private val highScoreRepository: HighScoreRepository,
@@ -112,7 +116,7 @@ class GameViewModel(
     init {
         viewModelScope.launch {
             val savedScore = highScoreRepository.getHighScore()
-            _state.update { it.copy(highScore = savedScore) }
+            _state.update { it.copy(highScore = maxOf(it.highScore, savedScore)) }
         }
         viewModelScope.launch {
             if (dailySave == null) dailySave = dailyRepository.load()
@@ -120,10 +124,19 @@ class GameViewModel(
         }
     }
 
+    /**
+     * The daily to show now: today's, unless the latest run is already on tomorrow's (the player flew
+     * west over the date line). Staying on that one keeps an older day from overwriting it.
+     */
+    private fun dailyDate(save: DailySave): LocalDate {
+        val date = today()
+        return if (save.day == date.toEpochDay() + 1) date.plusDays(1) else date
+    }
+
     /** Recomputes the home screen's daily status for today's date (call when the app resumes). */
     fun refreshDaily() {
         val save = dailySave ?: return
-        val date = today()
+        val date = dailyDate(save)
         val outcomes = save.outcomesFor(date.toEpochDay())
         val status = DailyStatus(
             number = DailyChallenge.numberFor(date),
@@ -137,6 +150,8 @@ class GameViewModel(
     }
 
     fun startGame() {
+        // A second tap before the screen changes must not reshuffle the game.
+        if (_state.value.phase == GamePhase.PLAYING) return
         val questions = shuffledQuestions()
         val shuffledOptions = shuffledOptionsFor(questions.first(), 0, GameMode.CLASSIC)
 
@@ -188,7 +203,9 @@ class GameViewModel(
         viewModelScope.launch {
             try {
                 val save = dailySave ?: dailyRepository.load().also { dailySave = it }
-                val date = today()
+                // A classic game may have been started while the save was loading.
+                if (_state.value.phase != GamePhase.HOME) return@launch
+                val date = dailyDate(save)
                 val questions = DailyChallenge.questionsFor(date, questionSource)
                 if (questions.isEmpty()) return@launch
                 val outcomes = save.outcomesFor(date.toEpochDay()).take(questions.size)
